@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учебно-курсовой комбинат МинЖКХ РСО-Алания</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #2a9d8f;
+            --accent-color: #e76f51;
+            --accent-color-2: #4361ee;
+            --light-color: #f8f9fa;
+            --dark-color: #264653;
+            --gray-color: #6c757d;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            margin-right: 15px;
+            color: var(--accent-color);
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            text-align: right;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Navigation */
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 1rem 0;
+            display: block;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--accent-color);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--dark-color);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 95, 122, 0.85), rgba(38, 70, 83, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(231, 111, 81, 0.4);
+        }
+
+        .cta-button:hover {
+            background-color: #d65c3e;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(231, 111, 81, 0.5);
+        }
+
+        /* Main Content */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Карусель изображений */
+        .about-images {
+            flex: 1;
+        }
+        
+        .carousel {
+            position: relative;
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .carousel-inner {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+        }
+        
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+        
+        .carousel-slide.active {
+            opacity: 1;
+        }
+        
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 15px;
+            font-size: 0.9rem;
+        }
+        
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 15px;
+            z-index: 10;
+        }
+        
+        .carousel-btn {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .carousel-btn:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+            gap: 8px;
+        }
+        
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .carousel-dot.active {
+            background: var(--accent-color);
+        }
+
+        /* Activities */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .activity-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .activity-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .activity-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Ситуационный центр */
+        .situation-center-section {
+            background: linear-gradient(135deg, #1a3a5f, #2a4d7a);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .situation-center-section .section-title {
+            color: white;
+        }
+        
+        .situation-center-section .section-title::after {
+            background-color: var(--accent-color-2);
+        }
+        
+        .situation-center-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+        
+        .situation-intro {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .situation-highlight {
+            color: var(--accent-color-2);
+            font-weight: 700;
+        }
+        
+        .situation-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .situation-feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            padding: 2rem;
+            border-left: 4px solid var(--accent-color-2);
+            transition: transform 0.3s, background 0.3s;
+        }
+        
+        .situation-feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .situation-feature-card h3 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .situation-icon {
+            color: var(--accent-color-2);
+            font-size: 1.5rem;
+        }
+        
+        .monitoring-areas {
+            margin-top: 3rem;
+        }
+        
+        .monitoring-areas h3 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .area-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .area-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+            border-color: var(--accent-color-2);
+        }
+        
+        .area-icon {
+            font-size: 2rem;
+            color: var(--accent-color-2);
+            margin-bottom: 0.8rem;
+        }
+        
+        .situation-result {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 2.5rem;
+            margin-top: 2rem;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(67, 97, 238, 0.3);
+        }
+        
+        .situation-result h3 {
+            color: var(--accent-color-2);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .vk-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #4a76a8;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .vk-link:hover {
+            background-color: #3a6698;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(74, 118, 168, 0.4);
+        }
+
+        /* Раздел свидетельства о регистрации */
+        .registration-section {
+            background-color: #f8f9fa;
+        }
+        
+        .registration-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .registration-info {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .registration-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .info-item {
+            padding: 1rem;
+            background: #f1f7f9;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .info-item strong {
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .document-preview {
+            text-align: center;
+        }
+        
+        .document-image {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ddd;
+            transition: transform 0.3s;
+        }
+        
+        .document-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .document-caption {
+            margin-top: 1rem;
+            font-style: italic;
+            color: #666;
+        }
+        
+        .document-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .document-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .document-btn:hover {
+            background: #0d4c6e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 95, 122, 0.3);
+        }
+        
+        .document-btn.secondary {
+            background: var(--secondary-color);
+        }
+        
+        .document-btn.secondary:hover {
+            background: #1d7a6b;
+        }
+
+        /* License Section */
+        .license-section {
+            background-color: #f1f7f9;
+        }
+
+        .license-container {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .license-text {
+            flex: 1;
+        }
+
+        .license-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .license-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ddd;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo h3 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .footer-links h4, .footer-contact h4 {
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Модальное окно для изображений */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 5px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #ccc;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-content, .license-container {
+                flex-direction: column;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .situation-features, .areas-grid, .info-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo-section {
+                margin-bottom: 1rem;
+            }
+            
+            .contact-info {
+                text-align: center;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background-color: white;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0;
+                border-bottom: 1px solid #f0f0f0;
+            }
+            
+            .nav-links a {
+                padding: 1rem 20px;
+            }
+            
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .carousel-inner {
+                height: 300px;
+            }
+            
+            .situation-intro, .situation-feature-card, .situation-result {
+                padding: 1.5rem;
+            }
+            
+            .document-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .document-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Учебно-курсовой комбинат</h1>
+                    <p>Министерства ЖКХ, топлива и энергетики РСО-Алания</p>
+                </div>
+            </div>
+            <div class="contact-info">
+                <a href="tel:+78762700606"><i class="fas fa-phone"></i> +7 (8762) 70-06-06</a>
+                <a href="mailto:kombinatu@mail.ru"><i class="fas fa-envelope"></i> kombinatu@mail.ru</a>
+                <p><i class="fas fa-map-marker-alt"></i> г. Владикавказ, пр. Коста, 279</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#activities">Деятельность</a></li>
+                <li><a href="#situation-center">Ситуационный центр</a></li>
+                <li><a href="#registration">Регистрация</a></li>
+                <li><a href="#license">Лицензия</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+                <li><a href="#form">Подать заявку</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Профессиональное образование с 1980 года</h2>
+            <p>Автономное образовательное учреждение, осуществляющее профессиональную подготовку, переподготовку и повышение квалификации рабочих и специалистов в сфере ЖКХ, топлива и энергетики</p>
+            <a href="#form" class="cta-button">Подать заявку на обучение</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container">
+        <h2 class="section-title">О нашем комбинате</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p><strong>Учебно-курсовой комбинат Министерства ЖКХ, топлива и энергетики РСО-Алания</strong> - автономное образовательное учреждение, работающее свыше сорока лет.</p>
+                <p>Учреждение является некоммерческой организацией, осуществляющей образовательную деятельность, направленную на получение профессиональной подготовки и наделено правом выдачи свидетельств и удостоверений установленного образца.</p>
+                <p>Основной целью деятельности Учебно-курсового комбината является осуществление на договорной основе профессиональной подготовки рабочих по заявкам предприятий и учреждений Министерства жилищно-коммунального хозяйства, топлива и энергетики Республики Северная Осетия - Алания, по договорам с физическими лицами, с Комитетом РСО-Алания по занятости населения, предприятиями, организациями; оказание услуг предприятиям, организациям в области охраны труда.</p>
+            </div>
+            <div class="about-images">
+                <div class="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-slide active">
+                            <img src="4.jpg" alt="Учебный класс">
+                            <div class="carousel-caption">Современные учебные классы</div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="1768551229712.jpg" alt="Практические занятия">
+                            <div class="carousel-caption">Практические занятия по специальности</div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="1768549106352.jpg" alt="Выпускники">
+                            <div class="carousel-caption">Выпускники получают документы установленного образца</div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="3.jpg" alt="Оборудование">
+                            <div class="carousel-caption">Современное учебное оборудование</div>
+                        </div>
+                    </div>
+                    <div class="carousel-controls">
+                        <button class="carousel-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                        <button class="carousel-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="carousel-dots">
+                        <button class="carousel-dot active" data-index="0"></button>
+                        <button class="carousel-dot" data-index="1"></button>
+                        <button class="carousel-dot" data-index="2"></button>
+                        <button class="carousel-dot" data-index="3"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section id="activities" style="background-color: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">Направления деятельности</h2>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Профессиональная подготовка</h3>
+                    <p>Образовательная деятельность по программам профессиональной подготовки, переподготовки, повышения квалификации.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-retweet"></i>
+                    </div>
+                    <h3>Переподготовка рабочих</h3>
+                    <p>Обучение вторым профессиям и переподготовка рабочих для предприятий ЖКХ, топлива и энергетики.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Повышение квалификации</h3>
+                    <p>Краткосрочные курсы повышения квалификации руководящих работников и специалистов.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Охрана труда</h3>
+                    <p>Обучение и проверка знаний работодателей, руководителей и специалистов вопросам охраны труда.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Специальные курсы</h3>
+                    <p>Преподавание специальных курсов и новых дисциплин в порядке оказания платных услуг населению.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Выдача документов</h3>
+                    <p>Выдача свидетельств и удостоверений установленного образца после успешного прохождения обучения.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ситуационный центр -->
+    <section id="situation-center" class="situation-center-section">
+        <div class="container">
+            <h2 class="section-title">Ситуационный Центр РСО-Алания</h2>
+            
+            <div class="situation-center-content">
+                <div class="situation-intro">
+                    <p>В <span class="situation-highlight">ноябре 2020 года по приказу Минстроя России № 305</span> на базе ГАОУ «Учебно-курсовой комбинат» был создан <span class="situation-highlight">Ситуационный центр</span>, основными функциями которого являются мониторинг и контроль устранения аварий и инцидентов на объектах жилищно-коммунального хозяйства.</p>
+                </div>
+                
+                <div class="situation-features">
+                    <div class="situation-feature-card">
+                        <h3><i class="fas fa-tasks situation-icon"></i> Мониторинг аварий</h3>
+                        <p>Ведение мониторинга и контроля устранения аварий и инцидентов на объектах ЖКХ путем внесения информации в АИС «Реформа ЖКХ» Фонда ЖКХ.</p>
+                    </div>
+                    
+                    <div class="situation-feature-card">
+                        <h3><i class="fas fa-broadcast-tower situation-icon"></i> Оперативная информация</h3>
+                        <p>Обеспечение ситуационного центра Минстроя России оперативной, полной и достоверной информацией о возникающих авариях в сфере ЖКХ на территории РСО-Алания.</p>
+                    </div>
+                    
+                    <div class="situation-feature-card">
+                        <h3><i class="fas fa-calendar-check situation-icon"></i> Планирование мероприятий</h3>
+                        <p>Формирование планов мероприятий по устранению аварий и инцидентов на объектах ЖКХ и контроль их реализации.</p>
+                    </div>
+                    
+                    <div class="situation-feature-card">
+                        <h3><i class="fas fa-handshake situation-icon"></i> Взаимодействие с органами</h3>
+                        <p>Информационное взаимодействие с федеральными органами исполнительной власти, органами власти РСО-Алания и местного самоуправления.</p>
+                    </div>
+                </div>
+                
+                <div class="monitoring-areas">
+                    <h3><i class="fas fa-search situation-icon"></i> Мониторинг применяется в следующих сферах ЖКХ:</h3>
+                    <div class="areas-grid">
+                        <div class="area-item">
+                            <div class="area-icon"><i class="fas fa-fire"></i></div>
+                            <div>Теплоснабжение</div>
+                        </div>
+                        <div class="area-item">
+                            <div class="area-icon"><i class="fas fa-bolt"></i></div>
+                            <div>Электроснабжение</div>
+                        </div>
+                        <div class="area-item">
+                            <div class="area-icon"><i class="fas fa-tint"></i></div>
+                            <div>Водоснабжение</div>
+                        </div>
+                        <div class="area-item">
+                            <div class="area-icon"><i class="fas fa-water"></i></div>
+                            <div>Водоотведение</div>
+                        </div>
+                        <div class="area-item">
+                            <div class="area-icon"><i class="fas fa-gas-pump"></i></div>
+                            <div>Газоснабжение</div>
+                        </div>
+                        <div class="area-item">
+                            <div class="area-icon"><i class="fas fa-home"></i></div>
+                            <div>Эксплуатация жилищного фонда</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="situation-result">
+                    <h3>Результаты работы Ситуационного центра</h3>
+                    <p>Исходя из данных, собранных Ситуационным центром РСО-Алания, Минстрой России определяет, в каких районах республики сети наиболее изношены и нуждаются в модернизации. На основе анализа полученной информации формируются проекты реконструкции коммунальной инфраструктуры региона.</p>
+                    
+                    <a href="https://vk.com/wall-219264870_765" target="_blank" class="vk-link">
+                        <i class="fab fa-vk"></i> Подробнее в нашей группе ВКонтакте
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Свидетельство о регистрации -->
+    <section id="registration" class="registration-section">
+        <div class="container">
+            <h2 class="section-title">Свидетельство о государственной регистрации</h2>
+            
+            <div class="registration-container">
+                <div class="registration-info">
+                    <h3>Официальная регистрация юридического лица</h3>
+                    
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong>ОГРН (Основной государственный регистрационный номер)</strong>
+                            <span>1021500673688</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Дата регистрации</strong>
+                            <span>16 декабря 2002 года</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Дата выдачи свидетельства</strong>
+                            <span>31 октября 2013 года</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Серия и номер свидетельства</strong>
+                            <span>15 №00752557</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Наименование юридического лица</strong>
+                            <span>ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ ОБРАЗОВАТЕЛЬНОЕ УЧРЕЖДЕНИЕ "УЧЕБНО-КУРСОВОЙ КОМБИНАТ"</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Регистрирующий орган</strong>
+                            <span>Межрайонная инспекция Федеральной налоговой службы по г. Владикавказу</span>
+                        </div>
+                    </div>
+                    
+                    <p>Данное свидетельство подтверждает, что наше учреждение официально зарегистрировано в Едином государственном реестре юридических лиц и осуществляет деятельность в соответствии с законодательством Российской Федерации.</p>
+                </div>
+                
+                <div class="document-preview">
+                    <img src="44.jpg" alt="Свидетельство о государственной регистрации юридического лица" class="document-image" id="certificateImage">
+                    <p class="document-caption">Свидетельство о государственной регистрации юридического лица</p>
+                    
+                    <div class="document-actions">
+                        <button class="document-btn" onclick="openModal('certificateImage')">
+                            <i class="fas fa-expand"></i> Увеличить
+                        </button>
+                        <button class="document-btn secondary" onclick="downloadDocument()">
+                            <i class="fas fa-download"></i> Скачать
+                        </button>
+                        <button class="document-btn secondary" onclick="printDocument()">
+                            <i class="fas fa-print"></i> Распечатать
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- License Section -->
+    <section id="license" class="license-section">
+        <div class="container">
+            <h2 class="section-title">Лицензия на образовательную деятельность</h2>
+            <div class="license-container">
+                <div class="license-text">
+                    <p>Наш учебный комбинат имеет официальную лицензию на право ведения образовательной деятельности, выданную Министерством образования и науки Республики Северная Осетия - Алания.</p>
+                    <p>Лицензия подтверждает, что наше учреждение соответствует всем требованиям законодательства в сфере образования и имеет право выдавать документы государственного образца.</p>
+                    <p>Регистрационный номер лицензии: <strong>2097</strong></p>
+                    <p>ОГРН: <strong>1021500673688</strong></p>
+                    <p>ИНН: <strong>1503013294</strong></p>
+                </div>
+                <div class="license-image">
+                    <img src="1.jpg" alt="Лицензия на образовательную деятельность" id="licenseImage">
+                    <p style="margin-top: 10px; font-style: italic;">Лицензия Министерства образования РСО-Алания</p>
+                    <button class="document-btn" style="margin-top: 10px; padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="openModal('licenseImage')">
+                        <i class="fas fa-expand"></i> Увеличить лицензию
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts Section -->
+    <section id="contacts" class="container">
+        <h2 class="section-title">Контакты</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Адрес</h3>
+                <p>362035, Республика Северная Осетия - Алания</p>
+                <p>г. Владикавказ, проспект Коста, 279</p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3>Телефон</h3>
+                <p>+7 (8762) 70-06-06</p>
+                <p>Пн-Пт: 9:00 - 18:00</p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Электронная почта</h3>
+                <p>kombinatu@mail.ru</p>
+                <p>Отвечаем в течение рабочего дня</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Form -->
+    <section id="form" style="background-color: var(--light-color);">
+        <div class="container">
+            <h2 class="section-title">Подать заявку на обучение</h2>
+            <div style="max-width: 600px; margin: 0 auto; background-color: white; padding: 2.5rem; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+                <form id="applicationForm">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="name" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">ФИО *</label>
+                        <input type="text" id="name" style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;" required>
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="phone" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Телефон *</label>
+                        <input type="tel" id="phone" style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;" required>
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="email" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Электронная почта</label>
+                        <input type="email" id="email" style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="course" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Интересующее направление</label>
+                        <select id="course" style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                            <option value="">Выберите направление</option>
+                            <option value="professional">Профессиональная подготовка</option>
+                            <option value="retraining">Переподготовка рабочих</option>
+                            <option value="qualification">Повышение квалификации</option>
+                            <option value="safety">Охрана труда</option>
+                            <option value="situation-center">Ситуационный центр</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="message" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Дополнительная информация</label>
+                        <textarea id="message" rows="4" style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;"></textarea>
+                    </div>
+                    <button type="submit" style="background-color: var(--accent-color); color: white; border: none; padding: 1rem 2rem; border-radius: 5px; font-size: 1.1rem; font-weight: 600; cursor: pointer; width: 100%; transition: background-color 0.3s;">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>Учебно-курсовой комбинат</h3>
+                    <p>Более 40 лет качественного образования в сфере ЖКХ, топлива и энергетики</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Быстрые ссылки</h4>
+                    <ul>
+                        <li><a href="#about">О нас</a></li>
+                        <li><a href="#activities">Деятельность</a></li>
+                        <li><a href="#situation-center">Ситуационный центр</a></li>
+                        <li><a href="#registration">Регистрация</a></li>
+                        <li><a href="#license">Лицензия</a></li>
+                        <li><a href="#contacts">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Контакты</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> г. Владикавказ, пр. Коста, 279</p>
+                    <p><i class="fas fa-phone"></i> +7 (8762) 70-06-06</p>
+                    <p><i class="fas fa-envelope"></i> kombinatu@mail.ru</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Учебно-курсовой комбинат МинЖКХ РСО-Алания. Все права защищены.</p>
+                <p>ОГРН: 1021500673688 | ИНН: 1503013294 | Свидетельство о регистрации: серия 15 №00752557</p>
+                <p>Ситуационный центр РСО-Алания создан по приказу Минстроя России № 305 от ноября 2020 года</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для изображений -->
+    <div id="imageModal" class="modal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        const navItems = document.querySelectorAll('.nav-links a');
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Карусель изображений
+        class Carousel {
+            constructor(container) {
+                this.container = container;
+                this.slides = container.querySelectorAll('.carousel-slide');
+                this.dots = container.querySelectorAll('.carousel-dot');
+                this.prevBtn = container.querySelector('.prev-btn');
+                this.nextBtn = container.querySelector('.next-btn');
+                this.currentIndex = 0;
+                this.totalSlides = this.slides.length;
+                this.autoSlideInterval = null;
+                
+                this.init();
+            }
+            
+            init() {
+                // Показать первый слайд
+                this.showSlide(this.currentIndex);
+                
+                // Назначить обработчики событий
+                this.prevBtn.addEventListener('click', () => this.prevSlide());
+                this.nextBtn.addEventListener('click', () => this.nextSlide());
+                
+                // Обработчики для точек
+                this.dots.forEach((dot, index) => {
+                    dot.addEventListener('click', () => this.showSlide(index));
+                });
+                
+                // Автопрокрутка
+                this.startAutoSlide();
+                
+                // Остановить автопрокрутку при наведении
+                this.container.addEventListener('mouseenter', () => this.stopAutoSlide());
+                this.container.addEventListener('mouseleave', () => this.startAutoSlide());
+            }
+            
+            showSlide(index) {
+                // Скрыть все слайды
+                this.slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+                
+                // Убрать активный класс у всех точек
+                this.dots.forEach(dot => {
+                    dot.classList.remove('active');
+                });
+                
+                // Показать выбранный слайд
+                this.slides[index].classList.add('active');
+                this.dots[index].classList.add('active');
+                this.currentIndex = index;
+            }
+            
+            prevSlide() {
+                let newIndex = this.currentIndex - 1;
+                if (newIndex < 0) {
+                    newIndex = this.totalSlides - 1;
+                }
+                this.showSlide(newIndex);
+            }
+            
+            nextSlide() {
+                let newIndex = this.currentIndex + 1;
+                if (newIndex >= this.totalSlides) {
+                    newIndex = 0;
+                }
+                this.showSlide(newIndex);
+            }
+            
+            startAutoSlide() {
+                this.stopAutoSlide(); // Остановить предыдущий интервал
+                this.autoSlideInterval = setInterval(() => {
+                    this.nextSlide();
+                }, 5000); // Менять каждые 5 секунд
+            }
+            
+            stopAutoSlide() {
+                if (this.autoSlideInterval) {
+                    clearInterval(this.autoSlideInterval);
+                    this.autoSlideInterval = null;
+                }
+            }
+        }
+        
+        // Инициализировать карусель
+        const carousel = document.querySelector('.carousel');
+        if (carousel) {
+            new Carousel(carousel);
+        }
+        
+        // Модальное окно для изображений
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        
+        function openModal(imageId) {
+            const img = document.getElementById(imageId);
+            modal.style.display = 'block';
+            modalImg.src = img.src;
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Закрыть модальное окно при клике вне изображения
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        
+        // Функции для документов
+        function downloadDocument() {
+            alert('В реальном сайте здесь будет скачивание PDF-копии документа.\n\nДля реализации нужно загрузить PDF-файл на сервер.');
+        }
+        
+        function printDocument() {
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Свидетельство о регистрации - Учебно-курсовой комбинат</title>
+                        <style>
+                            body { 
+                                font-family: Arial, sans-serif; 
+                                padding: 20px; 
+                                text-align: center;
+                            }
+                            img { 
+                                max-width: 100%; 
+                                height: auto;
+                                margin: 20px 0;
+                            }
+                            .info {
+                                text-align: left;
+                                max-width: 800px;
+                                margin: 0 auto;
+                                padding: 20px;
+                                background: #f5f5f5;
+                                border-radius: 5px;
+                            }
+                            @media print {
+                                .no-print { display: none; }
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <h1>Свидетельство о государственной регистрации</h1>
+                        <h2>Учебно-курсовой комбинат МинЖКХ РСО-Алания</h2>
+                        
+                        <div class="info">
+                            <p><strong>ОГРН:</strong> 1021500673688</p>
+                            <p><strong>Дата регистрации:</strong> 16 декабря 2002 года</p>
+                            <p><strong>Серия и номер:</strong> 15 №00752557</p>
+                        </div>
+                        
+                        <img src="image.png" alt="Свидетельство о регистрации">
+                        
+                        <p style="margin-top: 30px; color: #666;">
+                            Распечатано с сайта: Учебно-курсовой комбинат МинЖКХ РСО-Алания
+                        </p>
+                        
+                        <button class="no-print" onclick="window.print()" style="
+                            background: #1a5f7a;
+                            color: white;
+                            border: none;
+                            padding: 10px 20px;
+                            border-radius: 5px;
+                            margin: 20px;
+                            cursor: pointer;
+                        ">
+                            Печатать
+                        </button>
+                        
+                        <button class="no-print" onclick="window.close()" style="
+                            background: #666;
+                            color: white;
+                            border: none;
+                            padding: 10px 20px;
+                            border-radius: 5px;
+                            margin: 20px;
+                            cursor: pointer;
+                        ">
+                            Закрыть
+                        </button>
+                        
+                        <script>
+                            setTimeout(() => {
+                                window.print();
+                            }, 500);
+                        <\/script>
+                    </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+        
+        // Form submission
+        const applicationForm = document.getElementById('applicationForm');
+        applicationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const course = document.getElementById('course').value;
+            
+            // In a real application, you would send this data to a server
+            alert(`Спасибо, ${name}! Ваша заявка на курс "${getCourseName(course)}" принята. Мы свяжемся с вами по телефону ${phone} в ближайшее время.`);
+            
+            // Reset form
+            applicationForm.reset();
+        });
+        
+        function getCourseName(courseValue) {
+            const courses = {
+                'professional': 'Профессиональная подготовка',
+                'retraining': 'Переподготовка рабочих',
+                'qualification': 'Повышение квалификации',
+                'safety': 'Охрана труда',
+                'situation-center': 'Ситуационный центр',
+                'other': 'Другое направление'
+            };
+            
+            return courses[courseValue] || 'Выбранное направление';
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
